@@ -1,0 +1,31 @@
+1. 必要なツールのインストール
+Pythonスクリプトを.exeファイルに変換するためには、PyInstallerというツールを使用します。まず、PyInstallerをインストールします。
+
+以下のコマンドでインストールできます：
+
+pip install pyinstaller
+2. スクリプトを.exeファイルに変換する
+インストールが完了したら、Pythonスクリプトを実行ファイルに変換することができます。以下の手順で進めます。
+
+1. コマンドプロンプトを開き、スクリプトがあるディレクトリに移動します。
+cd スクリプトのあるディレクトリ
+2. pyinstallerコマンドを使って.exeを作成します。
+以下のコマンドを実行して、スクリプトを.exe化します。game_automation.pyはあなたのスクリプト名に置き換えてください。
+pyinstaller --clean --onefile --noconsole --icon=exe_icon.ico --name VpAutomation main.py
+
+--onefileオプションを使うと、すべての依存ファイルを1つの実行ファイルにまとめてくれます。
+
+3. 実行ファイルの場所を確認
+コマンドが完了すると、distというフォルダ内に.exeファイルが生成されます。
+
+例えば、game_automation.pyの場合、game_automation.exeという名前の実行ファイルがdistフォルダ内に作成されます。
+
+3. アイコンを追加する（オプション）
+もし、.exeファイルにアイコンを追加したい場合は、--iconオプションを使います。例えば、アイコンファイルがicon.icoという名前の場合、次のようにコマンドを実行します：
+
+pyinstaller --onefile --icon=icon.ico game_automation.py
+これで、.exeファイルに指定したアイコンが設定されます。
+
+4. 実行
+distフォルダ内の.exeファイルをダブルクリックすると、Pythonスクリプトと同じように動作します。
+
